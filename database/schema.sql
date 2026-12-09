@@ -1,0 +1,15 @@
+CREATE DATABASE IF NOT EXISTS userhub_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE userhub_db;
+
+CREATE TABLE IF NOT EXISTS users (
+  id CHAR(36) PRIMARY KEY,
+  name VARCHAR(100) NOT NULL,
+  email VARCHAR(255) NOT NULL,
+  age INT NOT NULL,
+  created_at TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+  updated_at TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
+  CONSTRAINT uq_users_email UNIQUE (email),
+  CONSTRAINT chk_users_age CHECK (age BETWEEN 1 AND 120),
+  INDEX idx_users_age (age),
+  INDEX idx_users_created (created_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

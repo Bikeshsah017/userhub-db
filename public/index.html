@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UserHub DB | API overview</title><link rel="stylesheet" href="/style.css"><script defer src="/script.js"></script></head>
+<body><main><header><a class="brand" href="/"><span aria-hidden="true">?</span> UserHub DB</a><a href="/api-docs/">Swagger docs ?</a></header>
+<section class="intro"><div><h1>API overview</h1><p class="sub">Inspect database health, user statistics and the routes available in UserHub.</p></div>
+<button id="refresh" type="button">? &nbsp; Refresh statistics</button></section>
+<section class="metrics" aria-label="Live metrics"><article>API status<strong id="status">Loading?</strong></article><article>Database connection<strong id="database">Loading?</strong></article><article>Total users<strong id="total">?</strong></article><article>Average age<strong id="average">?</strong></article></section>
+<p id="notice" role="status"></p>
+<div class="panels"><section class="routes"><h2>Endpoint directory</h2><p>Base path <code>/api/v1</code></p><ul>
+<li><b>GET</b><code>/</code><span>API information</span></li>
+<li><b>GET</b><code>/users</code><span>List users</span></li>
+<li><b>POST</b><code>/users</code><span>Create user</span></li>
+<li><b>GET</b><code>/users/search</code><span>Search records</span></li>
+<li><b>GET</b><code>/users/stats</code><span>Age statistics</span></li>
+<li><b>GET</b><code>/users/:id</code><span>Find user</span></li>
+<li><b>PUT</b><code>/users/:id</code><span>Replace fields</span></li>
+<li><b>PATCH</b><code>/users/:id</code><span>Edit fields</span></li>
+<li><b>DELETE</b><code>/users/:id</code><span>Remove user</span></li></ul></section>
+<aside><h2>Database architecture</h2><div class="flow"><strong>Express API</strong><i>?</i><strong>mysql2 connection pool</strong><i>?</i><strong>InnoDB ? users</strong></div>
+<p>MySQL-compatible storage with prepared statements and a unique email constraint.</p><a href="/health">View health response ?</a></aside></div></main></body></html>
